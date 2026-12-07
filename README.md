@@ -87,11 +87,17 @@ Add the following to your `init.el` (or `.emacs`). You can set
   (setq gptel-backend
         (gptel-make-openai-oauth "ChatGPT Plus"))
   ;; Default model
-  (setq gptel-model 'gpt-5.6-sol)
+  (setq gptel-model 'gpt-6.1-sol)
   ;; Use Org-mode for new GPTEL conversations
   (setq gptel-default-mode 'org-mode)
   ;; Saved Org chats under vc/gptel-root-path (~/src/g/gptel default)
   (setq vc/gptel-root-path "~/src/g/gptel")
+  (defun vc/gptel-local-context ()
+    "Give each gptel chat its own additional context"
+    (when (and gptel-mode
+               (not (local-variable-p 'gptel-context)))
+      (setq-local gptel-context nil)))
+  (add-hook 'gptel-mode-hook #'vc/gptel-local-context)
   (defun vc/gptel-org-setup ()
     "Enable gptel-mode for Org files in the GPTEL chats directory"
     (when (and buffer-file-name
@@ -107,6 +113,8 @@ Add the following to your `init.el` (or `.emacs`). You can set
   (add-to-list 'auto-mode-alist
                '("\\.chat\\'" . gptel-chat-mode)))
 ```
+
+It includes an independent context per buffer when attaching files.
 
 Restart Emacs or evaluate the configuration.
 
