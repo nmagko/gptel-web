@@ -92,12 +92,6 @@ Add the following to your `init.el` (or `.emacs`). You can set
   (setq gptel-default-mode 'org-mode)
   ;; Saved Org chats under vc/gptel-root-path (~/src/g/gptel default)
   (setq vc/gptel-root-path "~/src/g/gptel")
-  (defun vc/gptel-local-context ()
-    "Give each gptel chat its own additional context"
-    (when (and gptel-mode
-               (not (local-variable-p 'gptel-context)))
-      (setq-local gptel-context nil)))
-  (add-hook 'gptel-mode-hook #'vc/gptel-local-context)
   (defun vc/gptel-org-setup ()
     "Enable gptel-mode for Org files in the GPTEL chats directory"
     (when (and buffer-file-name
